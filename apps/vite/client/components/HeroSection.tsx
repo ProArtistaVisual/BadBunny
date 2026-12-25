@@ -39,7 +39,7 @@ export function HeroSection() {
             BAD BUNNY
           </h1>
           <p className="type-mono mx-auto mt-ds-md max-w-[300px] text-primary-foreground">
-            La app oficial de fans: eventos, coleccionables, mensajes en vivo y amor pa' la isla.
+            La app de fans no oficial: eventos, coleccionables, mensajes en vivo y amor pa' la isla.
           </p>
         </div>
       </motion.div>
