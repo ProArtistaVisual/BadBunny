@@ -19,11 +19,14 @@ export const GIF_DANCE = assetPath(
  *   live: { mp4: assetPath("mercury-assets/video/live.mp4"), webm: assetPath("mercury-assets/video/live.webm") }
  * LoopMedia switches to the video automatically; until then it lazy-loads the GIF.
  */
-export const VIDEO_LOOPS: Record<"stage" | "crowd" | "live" | "dance", { mp4?: string; webm?: string }> = {
+export const VIDEO_LOOPS: Record<"stage" | "crowd" | "live" | "dance" | "bgAlbum" | "bgCredits", { mp4?: string; webm?: string }> = {
   stage: {},
   crowd: {},
   live: {},
   dance: {},
+  // Fixed app background (replaces the album / credits photos when filled in)
+  bgAlbum: {},
+  bgCredits: {},
 }
 
 export const IMG_YUNQUE = assetPath("mercury-stock/adobe-stock-337598854-f80954a323fc.jpg")

@@ -31,7 +31,7 @@ export function DonateSection() {
 
   const onConfirmed = (n: number) => {
     setRaised((r) => r + n)
-    toast.success(`Donación de prueba de $${n} a ${CAUSE_NAMES[cause]} (no se cobró nada)`)
+    toast.success(`Donación demo de $${n} a ${CAUSE_NAMES[cause]} · sin cobro`)
   }
 
   return (
@@ -114,7 +114,7 @@ export function DonateSection() {
           <HandHeart className="h-5 w-5" />
           Donar ${amount || 0} a {CAUSE_NAMES[cause]}
         </button>
-        <p className="type-caption mt-ds-sm text-center text-muted-foreground">Pago de ejemplo: aún falta conectar un proveedor de pagos real.</p>
+        <p className="type-caption mt-ds-sm text-center text-muted-foreground">Demo sin cobro: aún falta conectar un proveedor de pagos real.</p>
       </fieldset>
 
       <DonateCheckout

@@ -73,7 +73,7 @@ export function DonateCheckout({ open, amount, causeName, onClose, onConfirmed }
             <span className="h-11 w-11" aria-hidden="true" />
           )}
           <h3 id="checkout-title" className="type-heading text-center text-[22px] text-foreground">
-            {step === "done" ? "Donación de prueba" : "Pago de la donación"}
+            {step === "done" ? "Donación demo lista" : "Donar (demo)"}
           </h3>
           <button type="button" onClick={onClose} disabled={processing} aria-label="Cerrar" className="flex h-11 w-11 items-center justify-center rounded-full border-2 border-foreground text-foreground">
             <X className="h-5 w-5" />
@@ -83,7 +83,7 @@ export function DonateCheckout({ open, amount, causeName, onClose, onConfirmed }
         <div className="mt-ds-md flex gap-ds-sm rounded-lg border-2 border-foreground bg-warning p-ds-sm">
           <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-warning-foreground" />
           <p className="type-caption text-warning-foreground">
-            Pago de ejemplo: todavía no hay un proveedor de pagos conectado y no se cobrará nada. Para recibir donaciones reales hay que conectar uno, como Stripe Checkout, PayPal o ATH Móvil Business.
+            Esto es una demo: no se cobra nada. Para recibir donaciones reales falta conectar un proveedor de pagos (Stripe, PayPal o ATH Móvil Business).
           </p>
         </div>
 
@@ -99,7 +99,7 @@ export function DonateCheckout({ open, amount, causeName, onClose, onConfirmed }
               ${amount} para {causeName}
             </p>
             <fieldset className="ds-radio-group mt-ds-sm space-y-ds-sm">
-              <legend className="type-label mb-ds-xs text-foreground">Elige cómo pagar</legend>
+              <legend className="type-label mb-ds-xs text-foreground">Elige un método de pago</legend>
               <label className="ds-radio flex min-h-12 items-center gap-ds-sm rounded-lg border-2 border-foreground bg-card px-ds-md py-ds-sm text-foreground has-[:checked]:bg-accent">
                 <input type="radio" name="pay-method" value="tarjeta" checked={method === "tarjeta"} onChange={() => setMethod("tarjeta")} />
                 <CreditCard className="h-5 w-5 shrink-0" />
@@ -124,7 +124,7 @@ export function DonateCheckout({ open, amount, causeName, onClose, onConfirmed }
 
             {method === "tarjeta" && (
               <div className="mt-ds-md rounded-lg border-2 border-dashed border-foreground p-ds-md">
-                <p className="type-caption text-muted-foreground">Datos de prueba. No escribas una tarjeta real: el proveedor de pagos mostrará su propio formulario seguro.</p>
+                <p className="type-caption text-muted-foreground">Datos ficticios. No escribas tu tarjeta: el proveedor real tendrá su propio formulario seguro.</p>
                 <div className="ds-field mt-ds-sm">
                   <label htmlFor="demo-card" className="ds-field-label">Número de tarjeta</label>
                   <input id="demo-card" readOnly value="4242 4242 4242 4242" className="ds-input min-h-12" />
@@ -143,7 +143,7 @@ export function DonateCheckout({ open, amount, causeName, onClose, onConfirmed }
             )}
 
             <button type="button" onClick={() => setStep("review")} className="ds-button ds-button-primary mt-ds-lg min-h-12 w-full">
-              Continuar
+              Revisar donación
             </button>
           </div>
         )}
@@ -165,7 +165,7 @@ export function DonateCheckout({ open, amount, causeName, onClose, onConfirmed }
               </div>
               <div className="flex justify-between gap-ds-sm py-1">
                 <dt className="type-mono text-muted-foreground">Comisión</dt>
-                <dd className="type-label text-right text-foreground">$0.00 (ejemplo)</dd>
+                <dd className="type-label text-right text-foreground">$0.00 (demo)</dd>
               </div>
               <div className="mt-ds-xs flex justify-between gap-ds-sm border-t-2 border-foreground pt-ds-sm">
                 <dt className="type-label text-foreground">Total</dt>
@@ -174,11 +174,11 @@ export function DonateCheckout({ open, amount, causeName, onClose, onConfirmed }
             </dl>
             <p className="type-caption mt-ds-sm flex items-center gap-1 text-muted-foreground">
               <Lock className="h-4 w-4" />
-              Simulación: no se envía ningún dato a ningún banco.
+              Demo: no se envían datos al banco ni se hace ningún cobro.
             </p>
             <button type="button" onClick={confirm} disabled={processing} className="ds-button ds-button-primary mt-ds-lg min-h-12 w-full">
               {processing && <Loader2 className="h-5 w-5 animate-spin" />}
-              {processing ? "Procesando…" : "Confirmar donación de prueba"}
+              {processing ? "Procesando…" : "Confirmar donación demo"}
             </button>
           </div>
         )}
@@ -188,10 +188,10 @@ export function DonateCheckout({ open, amount, causeName, onClose, onConfirmed }
             <CheckCircle2 className="h-16 w-16 text-success" />
             <p className="type-display mt-ds-sm text-[34px] leading-none text-foreground">¡Gracias!</p>
             <p className="type-body mt-ds-sm text-foreground">
-              Registramos una donación de ejemplo de ${amount} a {causeName} con {METHOD_NAMES[method]}.
+              Simulamos una donación de ${amount} a {causeName} con {METHOD_NAMES[method]}.
             </p>
-            <p className="type-mono mt-ds-xs text-muted-foreground">Referencia: {reference}</p>
-            <p className="type-caption mt-ds-md rounded-lg bg-muted px-ds-md py-ds-sm text-foreground">No se ha cobrado nada. Este recibo es solo una demostración.</p>
+            <p className="type-mono mt-ds-xs text-muted-foreground">Referencia demo: {reference}</p>
+            <p className="type-caption mt-ds-md rounded-lg bg-muted px-ds-md py-ds-sm text-foreground">No se cobró nada. Este recibo no sirve como comprobante.</p>
             <button type="button" onClick={onClose} className="ds-button ds-button-primary mt-ds-lg min-h-12 w-full">
               Cerrar
             </button>
