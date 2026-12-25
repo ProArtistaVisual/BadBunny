@@ -26,11 +26,12 @@ export function DonateSection() {
   }
 
   return (
-    <section id="donar" className="relative scroll-mt-4 overflow-hidden bg-secondary/85 backdrop-blur-md px-ds-md pb-ds-3xl pt-ds-2xl">
+    <section id="donar" className="relative scroll-mt-4 overflow-hidden bg-secondary/75 backdrop-blur-md px-ds-md pb-ds-3xl pt-ds-2xl">
+      <div className="pointer-events-none absolute inset-0 bg-foreground/30" aria-hidden="true" />
       <div className="relative">
         <span className="type-mono text-accent">04 — DONACIONES</span>
         <h2 className="type-heading mt-ds-xs text-[40px] leading-[0.95] text-background">DE PUERTO RICO PA'L MUNDO. Y DEL MUNDO PA' PUERTO RICO.</h2>
-        <p className="type-body mt-ds-sm text-foreground">Una iniciativa de fans pa' apoyar causas locales en la isla, sin vínculo con Bad Bunny ni su equipo.</p>
+        <p className="type-body mt-ds-sm text-background">Una iniciativa de fans pa' apoyar causas locales en la isla, sin vínculo con Bad Bunny ni su equipo.</p>
       </div>
 
       <div className="relative mt-ds-lg rounded-xl border-2 border-foreground bg-background p-ds-md">

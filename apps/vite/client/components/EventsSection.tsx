@@ -28,7 +28,8 @@ export function EventsSection() {
   }
 
   return (
-    <section id="eventos" className="relative scroll-mt-4 overflow-hidden bg-secondary/85 backdrop-blur-md px-ds-md pb-ds-3xl pt-ds-2xl">
+    <section id="eventos" className="relative scroll-mt-4 overflow-hidden bg-secondary/75 backdrop-blur-md px-ds-md pb-ds-3xl pt-ds-2xl">
+      <div className="pointer-events-none absolute inset-0 bg-foreground/30" aria-hidden="true" />
       <Parallax offset={-80} className="pointer-events-none absolute -left-4 top-6">
         <p className="type-display whitespace-nowrap text-[120px] leading-none text-background/15">GIRA</p>
       </Parallax>
@@ -36,7 +37,7 @@ export function EventsSection() {
       <div className="relative">
         <span className="type-mono text-accent">01 — EVENTOS</span>
         <h2 className="type-heading mt-ds-xs text-[40px] leading-[0.95] text-background">LA GIRA QUE LLEVA EL MUNDO A PUERTO RICO.</h2>
-        <p className="type-body mt-ds-sm text-foreground">Sigue las fechas y guárdalas en tu agenda. Compra tus entradas solo en la boletería oficial.</p>
+        <p className="type-body mt-ds-sm text-background">Sigue las fechas y guárdalas en tu agenda. Compra tus entradas solo en la boletería oficial.</p>
       </div>
 
       <Parallax offset={12} className="relative mt-ds-lg">

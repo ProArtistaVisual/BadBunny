@@ -16,7 +16,7 @@ export function AppBackdrop({ switchRef }: { switchRef: RefObject<HTMLDivElement
       <motion.div style={{ opacity: creditsOpacity }} className="absolute inset-0">
         <img src={BG_CREDITS} alt="" className="h-full w-full object-cover object-[65%_center]" onError={(e) => { e.currentTarget.hidden = true }} />
       </motion.div>
-      <div className="absolute inset-0 bg-foreground/10" />
+      <div className="absolute inset-0 bg-foreground/35" />
     </div>
   )
 }
