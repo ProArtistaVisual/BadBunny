@@ -26,7 +26,7 @@ export function DonateSection() {
   }
 
   return (
-    <section id="donar" className="relative scroll-mt-4 overflow-hidden bg-secondary/60 backdrop-blur-sm px-ds-md pb-ds-3xl pt-ds-2xl">
+    <section id="donar" className="relative scroll-mt-4 overflow-hidden bg-secondary/85 backdrop-blur-md px-ds-md pb-ds-3xl pt-ds-2xl">
       <div className="relative">
         <span className="type-mono text-accent">04 — DONACIONES</span>
         <h2 className="type-heading mt-ds-xs text-[40px] leading-[0.95] text-background">DE PUERTO RICO PA'L MUNDO. Y DEL MUNDO PA' PUERTO RICO.</h2>

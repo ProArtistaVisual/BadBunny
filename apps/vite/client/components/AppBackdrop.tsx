@@ -1,12 +1,14 @@
+import type { RefObject } from "react"
 import { motion, useScroll, useTransform } from "framer-motion"
 import { assetPath } from "../lib/assetPath"
 
 const BG_TRACKING = assetPath("mercury-attachments/bg-tracking.jpg")
 const BG_CREDITS = assetPath("mercury-attachments/bg-credits.jpg")
 
-export function AppBackdrop() {
-  const { scrollYProgress } = useScroll()
-  const creditsOpacity = useTransform(scrollYProgress, [0.5, 0.62], [0, 1])
+export function AppBackdrop({ switchRef }: { switchRef: RefObject<HTMLDivElement> }) {
+  // Crossfade is tied to the second image window: starts when it enters the viewport, done when it is centred.
+  const { scrollYProgress } = useScroll({ target: switchRef, offset: ["start end", "center center"] })
+  const creditsOpacity = useTransform(scrollYProgress, [0, 1], [0, 1])
 
   return (
     <div className="pointer-events-none fixed inset-y-0 left-1/2 z-0 w-full max-w-[430px] -translate-x-1/2 overflow-hidden bg-foreground" aria-hidden="true">

@@ -1,3 +1,4 @@
+import { useRef } from "react"
 import { Toaster } from "sonner"
 import { BottomNav } from "../components/BottomNav"
 import { AppBackdrop } from "../components/AppBackdrop"
@@ -9,16 +10,17 @@ import { DonateSection } from "../components/DonateSection"
 import { CreditsFooter } from "../components/CreditsFooter"
 
 export default function Index() {
+  const switchRef = useRef<HTMLDivElement>(null)
   return (
     <main className="min-h-screen scroll-smooth bg-background">
-      <AppBackdrop />
+      <AppBackdrop switchRef={switchRef} />
       <div className="relative z-10 mx-auto w-full max-w-[430px] overflow-x-clip pb-32">
         <HeroSection />
         <div className="h-[460px]" aria-hidden="true" />
         <EventsSection />
         <LiveSection />
         <CollectorsSection />
-        <div className="h-[520px]" aria-hidden="true" />
+        <div ref={switchRef} className="h-[520px]" aria-hidden="true" />
         <DonateSection />
         <CreditsFooter />
       </div>
