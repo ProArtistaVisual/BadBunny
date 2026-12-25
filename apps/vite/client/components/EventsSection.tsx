@@ -7,12 +7,12 @@ import { GIF_CROWD } from "../lib/media"
 type Region = "todos" | "pr" | "mundo"
 
 const EVENTS = [
-  { id: 1, coords: `18°24'54.2"N 66°03'38.1"W`, venue: "Coliseo de Puerto Rico", city: "San Juan, PR", date: "11 ENE", time: "8:00 PM", region: "pr", left: "Últimos 120" },
-  { id: 2, coords: `18°28'05.8"N 66°07'15.9"W`, venue: "Playa La Perla · Show sorpresa", city: "Viejo San Juan, PR", date: "18 ENE", time: "6:30 PM", region: "pr", left: "Gratis · RSVP" },
-  { id: 3, coords: `18°12'03.4"N 67°08'44.0"W`, venue: "Estadio Isidoro García", city: "Mayagüez, PR", date: "25 ENE", time: "8:00 PM", region: "pr", left: "Disponible" },
-  { id: 4, coords: `40°45'02.6"N 73°59'37.0"W`, venue: "Madison Square Garden", city: "Nueva York, US", date: "08 FEB", time: "9:00 PM", region: "mundo", left: "Disponible" },
-  { id: 5, coords: `19°24'15.2"N 99°05'27.8"W`, venue: "Estadio GNP Seguros", city: "CDMX, MX", date: "22 FEB", time: "8:30 PM", region: "mundo", left: "Últimos 300" },
-  { id: 6, coords: `40°27'11.3"N 3°41'17.8"W`, venue: "Estadio Santiago Bernabéu", city: "Madrid, ES", date: "14 MAR", time: "9:30 PM", region: "mundo", left: "Disponible" },
+  { id: 1, coords: `18°24'54.2"N 66°03'38.1"W`, venue: "Coliseo de Puerto Rico", city: "San Juan, PR", date: "11 ENE", time: "8:00 PM", region: "pr", left: "Casi agotado" },
+  { id: 2, coords: `18°28'05.8"N 66°07'15.9"W`, venue: "Playa La Perla · Show sorpresa", city: "Viejo San Juan, PR", date: "18 ENE", time: "6:30 PM", region: "pr", left: "Gratis" },
+  { id: 3, coords: `18°12'03.4"N 67°08'44.0"W`, venue: "Estadio Isidoro García", city: "Mayagüez, PR", date: "25 ENE", time: "8:00 PM", region: "pr", left: "Entradas a la venta" },
+  { id: 4, coords: `40°45'02.6"N 73°59'37.0"W`, venue: "Madison Square Garden", city: "Nueva York, US", date: "08 FEB", time: "9:00 PM", region: "mundo", left: "Entradas a la venta" },
+  { id: 5, coords: `19°24'15.2"N 99°05'27.8"W`, venue: "Estadio GNP Seguros", city: "CDMX, MX", date: "22 FEB", time: "8:30 PM", region: "mundo", left: "Casi agotado" },
+  { id: 6, coords: `40°27'11.3"N 3°41'17.8"W`, venue: "Estadio Santiago Bernabéu", city: "Madrid, ES", date: "14 MAR", time: "9:30 PM", region: "mundo", left: "Entradas a la venta" },
 ]
 
 export function EventsSection() {
@@ -24,7 +24,7 @@ export function EventsSection() {
 
   const book = (id: number, venue: string) => {
     setBooked((b) => (b.includes(id) ? b.filter((x) => x !== id) : [...b, id]))
-    if (!booked.includes(id)) toast.success(`¡Reservado! Te esperamos en ${venue}`)
+    if (!booked.includes(id)) toast.success(`Guardado en tu agenda de fan: ${venue}`)
   }
 
   return (
@@ -36,6 +36,7 @@ export function EventsSection() {
       <div className="relative">
         <span className="type-mono text-accent">01 — EVENTOS</span>
         <h2 className="type-heading mt-ds-xs text-[40px] leading-[0.95] text-background">LA GIRA QUE LLEVA EL MUNDO A PUERTO RICO.</h2>
+        <p className="type-body mt-ds-sm text-foreground">Sigue las fechas y guárdalas en tu agenda. Compra tus entradas solo en la boletería oficial.</p>
       </div>
 
       <Parallax offset={30} className="relative mt-ds-lg">
@@ -96,7 +97,7 @@ export function EventsSection() {
                       className="ds-button ds-button-primary min-h-11 aria-pressed:bg-success"
                     >
                       {booked.includes(ev.id) ? <Check className="h-4 w-4" /> : <Ticket className="h-4 w-4" />}
-                      {booked.includes(ev.id) ? "Reservado" : "Reservar"}
+                      {booked.includes(ev.id) ? "Guardado" : "Me apunto"}
                     </button>
                   </div>
                 </div>

@@ -21,7 +21,7 @@ export function CreditsFooter() {
           <span className="type-mono text-[11px] text-muted-foreground">Billboard 100</span>
         </li>
       </ul>
-      <p className="type-caption mt-ds-xl text-center text-muted-foreground">App de fans no oficial · Puerto Rico seguimo aquí · 2025</p>
+      <p className="type-caption mt-ds-xl text-center text-muted-foreground">App de fans no oficial, sin afiliación con Bad Bunny ni su equipo · Puerto Rico seguimo aquí · 2025</p>
     </footer>
   )
 }

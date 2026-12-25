@@ -32,7 +32,7 @@ export function CollectorsSection() {
   const claim = (id: string, label: string, need: number) => {
     if (owned.length < need || claimed.includes(id)) return
     setClaimed((c) => [...c, id])
-    toast.success(`Premio reclamado: ${label}. Te enviaremos los detalles por correo.`)
+    toast.success(`Entraste al sorteo de fans: ${label}. Te avisaremos por correo si ganas.`)
   }
 
   const pct = Math.round((owned.length / CARDS.length) * 100)
@@ -46,7 +46,7 @@ export function CollectorsSection() {
       <div className="relative">
         <span className="type-mono text-primary">03 — COLECCIONISTAS</span>
         <h2 className="type-heading mt-ds-xs text-[40px] leading-[0.95] text-foreground">ENCUENTRA LAS COORDENADAS. GANA PREMIOS.</h2>
-        <p className="type-body mt-ds-sm text-muted-foreground">Escanea los objetos misteriosos escondidos en eventos y por toda la isla para desbloquear stickers.</p>
+        <p className="type-body mt-ds-sm text-muted-foreground">Escanea los objetos misteriosos que la comunidad de fans esconde por toda la isla y desbloquea stickers.</p>
       </div>
 
       <div className="relative mt-ds-lg rounded-xl border-2 border-foreground bg-card p-ds-md">
@@ -87,37 +87,37 @@ export function CollectorsSection() {
 
       <h3 className="type-heading relative mt-ds-2xl flex items-center gap-ds-sm text-[26px] text-foreground">
         <Trophy className="h-6 w-6 text-primary" />
-        Premios
+        Sorteos entre fans
       </h3>
       <ul className="relative mt-ds-md space-y-ds-sm">
         <li className="flex items-center gap-ds-md rounded-xl border-2 border-foreground bg-accent p-ds-md">
           <Disc3 className="h-9 w-9 shrink-0 text-foreground" />
           <div className="flex-1">
-            <h4 className="type-label text-[16px] text-foreground">Vinilo firmado</h4>
+            <h4 className="type-label text-[16px] text-foreground">Vinilo DtMF</h4>
             <p className="type-mono text-muted-foreground">3 stickers</p>
           </div>
-          <button type="button" disabled={owned.length < 3} aria-pressed={claimed.includes("p1")} onClick={() => claim("p1", "Vinilo firmado", 3)} className="ds-button ds-button-primary min-h-11 aria-pressed:bg-success">
-            {claimed.includes("p1") ? "Reclamado" : "Reclamar"}
+          <button type="button" disabled={owned.length < 3} aria-pressed={claimed.includes("p1")} onClick={() => claim("p1", "Vinilo DtMF", 3)} className="ds-button ds-button-primary min-h-11 aria-pressed:bg-success">
+            {claimed.includes("p1") ? "Participando" : "Participar"}
           </button>
         </li>
         <li className="flex items-center gap-ds-md rounded-xl border-2 border-foreground bg-secondary p-ds-md">
           <Ticket className="h-9 w-9 shrink-0 text-foreground" />
           <div className="flex-1">
-            <h4 className="type-label text-[16px] text-foreground">2 entradas VIP</h4>
+            <h4 className="type-label text-[16px] text-foreground">2 entradas para un show</h4>
             <p className="type-mono text-foreground/80">6 stickers</p>
           </div>
-          <button type="button" disabled={owned.length < 6} aria-pressed={claimed.includes("p2")} onClick={() => claim("p2", "2 entradas VIP", 6)} className="ds-button ds-button-primary min-h-11 aria-pressed:bg-success">
-            {claimed.includes("p2") ? "Reclamado" : "Reclamar"}
+          <button type="button" disabled={owned.length < 6} aria-pressed={claimed.includes("p2")} onClick={() => claim("p2", "2 entradas para un show", 6)} className="ds-button ds-button-primary min-h-11 aria-pressed:bg-success">
+            {claimed.includes("p2") ? "Participando" : "Participar"}
           </button>
         </li>
         <li className="flex items-center gap-ds-md rounded-xl border-2 border-foreground bg-primary p-ds-md">
           <Mic2 className="h-9 w-9 shrink-0 text-background" />
           <div className="flex-1">
-            <h4 className="type-label text-[16px] text-background">Meet &amp; greet con Benito</h4>
+            <h4 className="type-label text-[16px] text-background">Watch party VIP del fan club</h4>
             <p className="type-mono text-background/80">Colección completa</p>
           </div>
-          <button type="button" disabled={owned.length < 8} aria-pressed={claimed.includes("p3")} onClick={() => claim("p3", "Meet & greet", 8)} className="ds-button min-h-11 bg-background text-foreground aria-pressed:bg-success aria-pressed:text-background">
-            {claimed.includes("p3") ? "Reclamado" : "Reclamar"}
+          <button type="button" disabled={owned.length < 8} aria-pressed={claimed.includes("p3")} onClick={() => claim("p3", "Watch party VIP", 8)} className="ds-button min-h-11 bg-background text-foreground aria-pressed:bg-success aria-pressed:text-background">
+            {claimed.includes("p3") ? "Participando" : "Participar"}
           </button>
         </li>
       </ul>

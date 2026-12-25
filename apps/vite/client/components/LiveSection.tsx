@@ -4,10 +4,10 @@ import { Parallax } from "./Parallax"
 import { GIF_LIVE, GIF_DANCE } from "../lib/media"
 
 const MESSAGES = [
-  "Gracias por estar aquí siempre. Ustedes son mi casa, mi isla, mi gente. 🇵🇷",
-  "Al que está pasando un mal día: no estás solo. Esto también pasa. Te quiero.",
-  "Sigan soñando en grande. Yo empecé empacando bolsas en Vega Baja.",
-  "Cuiden a sus abuelos, a su barrio y a su tierra. Puerto Rico seguimo aquí.",
+  "Gracias por estar aquí siempre. Esta comunidad es casa, isla y gente. 🇵🇷",
+  "Al que está pasando un mal día: no estás solo. Esto también pasa. Aquí te queremos.",
+  "Sigue soñando en grande. Benito empezó empacando bolsas en Vega Baja.",
+  "Cuida a tus abuelos, a tu barrio y a tu tierra. Puerto Rico seguimo aquí.",
 ]
 
 const FAN_COMMENTS = [
@@ -53,12 +53,12 @@ export function LiveSection() {
 
       <div className="relative">
         <span className="type-mono text-accent">02 — EN VIVO</span>
-        <h2 className="type-heading mt-ds-xs text-[40px] leading-[0.95] text-background">MENSAJES DE BENITO PA' TI.</h2>
-        <p className="type-body mt-ds-sm text-background/80">Cada domingo, Bad Bunny conecta en vivo para enviar cariño y apoyo a sus fans.</p>
+        <h2 className="type-heading mt-ds-xs text-[40px] leading-[0.95] text-background">CARIÑO EN VIVO PA' LOS FANS.</h2>
+        <p className="type-body mt-ds-sm text-background/80">Cada domingo, la comunidad se conecta en vivo pa' revivir los momentos de Benito y mandarse cariño y apoyo entre fans.</p>
       </div>
 
       <div className="relative mt-ds-lg overflow-hidden rounded-xl border-2 border-primary">
-        <img src={GIF_LIVE} alt="Transmisión en vivo de Bad Bunny" loading="lazy" className="aspect-[4/5] w-full object-cover" />
+        <img src={GIF_LIVE} alt="Bad Bunny en concierto" loading="lazy" className="aspect-[4/5] w-full object-cover" />
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-foreground/50 via-transparent to-foreground/90" />
 
         <div className="absolute inset-x-0 top-0 flex items-center justify-between p-ds-sm">
@@ -77,7 +77,7 @@ export function LiveSection() {
 
         <div className="absolute inset-x-0 bottom-0 p-ds-md">
           <div key={msg} className="animate-fade-in rounded-lg bg-background p-ds-md">
-            <span className="type-label text-primary">Bad Bunny dice:</span>
+            <span className="type-label text-primary">Mensaje del día:</span>
             <p className="type-mono mt-1 text-[15px] text-foreground">{MESSAGES[msg]}</p>
           </div>
           <ul className="mt-ds-sm space-y-1">
