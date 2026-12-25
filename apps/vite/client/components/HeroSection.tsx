@@ -84,15 +84,15 @@ export function HeroSection() {
         </div>
       </motion.div>
 
-      <div className="relative -mx-ds-md mt-ds-2xl overflow-hidden">
-        <div className="rotate-[-3deg] border-y-4 border-foreground bg-primary py-ds-xs">
+      <div className="relative mt-ds-xl overflow-hidden py-ds-md">
+        <div className="-mx-12 rotate-[-3deg] border-y-4 border-foreground bg-primary py-ds-xs">
           <motion.div style={{ x: band1X }}>
             <p className="type-heading whitespace-nowrap text-[26px] leading-tight text-background">
               PUERTO RICO • SEGUIMO AQUÍ • DtMF • PUERTO RICO • SEGUIMO AQUÍ • DtMF •
             </p>
           </motion.div>
         </div>
-        <div className="-mt-1 rotate-[2deg] border-y-4 border-foreground bg-accent py-ds-xs">
+        <div className="-mx-12 -mt-1 rotate-[2deg] border-y-4 border-foreground bg-accent py-ds-xs">
           <motion.div style={{ x: band2X }}>
             <p className="type-display whitespace-nowrap text-[24px] leading-tight text-foreground">
               eventos ✦ en vivo ✦ coleccionistas ✦ donaciones ✦ eventos ✦ en vivo ✦ coleccionistas ✦
