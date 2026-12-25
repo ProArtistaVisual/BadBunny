@@ -77,7 +77,7 @@ export function CollectorsSection() {
                 <Lock className="mx-auto h-10 w-10" />
               )}
               <div>
-                <h3 className="type-heading text-[16px] leading-tight">{owned.includes(card.id) ? card.name : "???"}</h3>
+                <h3 className="type-heading break-words text-[15px] leading-tight">{owned.includes(card.id) ? card.name : "???"}</h3>
                 <span className="type-caption text-[11px]">{card.rarity}</span>
               </div>
             </div>
@@ -92,31 +92,31 @@ export function CollectorsSection() {
       <ul className="relative mt-ds-md space-y-ds-sm">
         <li className="flex items-center gap-ds-md rounded-xl border-2 border-foreground bg-accent p-ds-md">
           <Disc3 className="h-9 w-9 shrink-0 text-foreground" />
-          <div className="flex-1">
+          <div className="min-w-0 flex-1">
             <h4 className="type-label text-[16px] text-foreground">Vinilo DtMF</h4>
             <p className="type-mono text-muted-foreground">3 stickers</p>
           </div>
-          <button type="button" disabled={owned.length < 3} aria-pressed={claimed.includes("p1")} onClick={() => claim("p1", "Vinilo DtMF", 3)} className="ds-button ds-button-primary min-h-11 aria-pressed:bg-success">
+          <button type="button" disabled={owned.length < 3} aria-pressed={claimed.includes("p1")} onClick={() => claim("p1", "Vinilo DtMF", 3)} className="ds-button ds-button-primary min-h-11 shrink-0 aria-pressed:bg-success">
             {claimed.includes("p1") ? "Participando" : "Participar"}
           </button>
         </li>
         <li className="flex items-center gap-ds-md rounded-xl border-2 border-foreground bg-secondary p-ds-md">
           <Ticket className="h-9 w-9 shrink-0 text-foreground" />
-          <div className="flex-1">
+          <div className="min-w-0 flex-1">
             <h4 className="type-label text-[16px] text-foreground">2 entradas para un show</h4>
             <p className="type-mono text-foreground/80">6 stickers</p>
           </div>
-          <button type="button" disabled={owned.length < 6} aria-pressed={claimed.includes("p2")} onClick={() => claim("p2", "2 entradas para un show", 6)} className="ds-button ds-button-primary min-h-11 aria-pressed:bg-success">
+          <button type="button" disabled={owned.length < 6} aria-pressed={claimed.includes("p2")} onClick={() => claim("p2", "2 entradas para un show", 6)} className="ds-button ds-button-primary min-h-11 shrink-0 aria-pressed:bg-success">
             {claimed.includes("p2") ? "Participando" : "Participar"}
           </button>
         </li>
         <li className="flex items-center gap-ds-md rounded-xl border-2 border-foreground bg-primary p-ds-md">
           <Mic2 className="h-9 w-9 shrink-0 text-background" />
-          <div className="flex-1">
+          <div className="min-w-0 flex-1">
             <h4 className="type-label text-[16px] text-background">Watch party VIP del fan club</h4>
             <p className="type-mono text-background/80">Colección completa</p>
           </div>
-          <button type="button" disabled={owned.length < 8} aria-pressed={claimed.includes("p3")} onClick={() => claim("p3", "Watch party VIP", 8)} className="ds-button min-h-11 bg-background text-foreground aria-pressed:bg-success aria-pressed:text-background">
+          <button type="button" disabled={owned.length < 8} aria-pressed={claimed.includes("p3")} onClick={() => claim("p3", "Watch party VIP", 8)} className="ds-button min-h-11 shrink-0 bg-background text-foreground aria-pressed:bg-success aria-pressed:text-background">
             {claimed.includes("p3") ? "Participando" : "Participar"}
           </button>
         </li>

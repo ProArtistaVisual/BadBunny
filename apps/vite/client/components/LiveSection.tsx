@@ -103,11 +103,11 @@ export function LiveSection() {
 
       <form onSubmit={submit} className="relative mt-ds-md flex items-center gap-ds-sm">
         <label htmlFor="live-comment" className="sr-only">Escribe un mensaje</label>
-        <input id="live-comment" value={draft} onChange={(e) => setDraft(e.target.value)} placeholder="Envía amor…" className="ds-input min-h-12 flex-1 rounded-full px-ds-md" />
-        <button type="submit" aria-label="Enviar" className="flex h-12 w-12 items-center justify-center rounded-full bg-secondary text-foreground">
+        <input id="live-comment" value={draft} onChange={(e) => setDraft(e.target.value)} placeholder="Envía amor…" className="ds-input min-h-12 min-w-0 flex-1 rounded-full px-ds-md" />
+        <button type="submit" aria-label="Enviar" className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-secondary text-foreground">
           <Send className="h-5 w-5" />
         </button>
-        <button type="button" onClick={sendLove} aria-label="Enviar corazón" className="flex h-12 min-w-12 flex-col items-center justify-center rounded-full bg-primary px-ds-sm text-primary-foreground active:scale-95">
+        <button type="button" onClick={sendLove} aria-label="Enviar corazón" className="flex h-12 min-w-12 shrink-0 flex-col items-center justify-center rounded-full bg-primary px-ds-sm text-primary-foreground active:scale-95">
           <Heart className="h-5 w-5 fill-primary-foreground" />
         </button>
       </form>
@@ -123,7 +123,7 @@ export function LiveSection() {
         </Parallax>
         <Parallax offset={-20}>
           <button type="button" onClick={() => setMsg(3)} className="mt-ds-lg w-full rounded-lg border-2 border-secondary bg-secondary p-ds-md text-left">
-            <span className="type-display block text-[34px] leading-none text-background">"Cuida tu barrio"</span>
+            <span className="type-display block break-words text-[28px] leading-none text-background">"Cuida tu barrio"</span>
             <span className="type-mono mt-ds-sm block text-foreground">Dom 15 dic · 2:48</span>
           </button>
         </Parallax>

@@ -88,7 +88,7 @@ export function EventsSection() {
                     {ev.city}
                   </p>
                   <p className="type-mono text-muted-foreground">{ev.time}</p>
-                  <div className="mt-ds-sm flex items-center justify-between gap-ds-sm">
+                  <div className="mt-ds-sm flex flex-wrap items-center justify-between gap-ds-sm">
                     <span className="type-label rounded-full bg-accent px-ds-sm py-1 text-accent-foreground">{ev.left}</span>
                     <button
                       type="button"

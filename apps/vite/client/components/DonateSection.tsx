@@ -100,7 +100,7 @@ export function DonateSection() {
           <label htmlFor="custom-amount" className="ds-field-label">Otra cantidad (USD)</label>
           <input id="custom-amount" type="number" inputMode="numeric" min={1} value={amount} onChange={(e) => setAmount(e.target.value)} className="ds-input" />
         </div>
-        <button type="button" onClick={donate} className="ds-button ds-button-primary mt-ds-md min-h-12 w-full">
+        <button type="button" onClick={donate} className="ds-button ds-button-primary mt-ds-md min-h-12 w-full whitespace-normal py-ds-sm text-center">
           <HandHeart className="h-5 w-5" />
           Donar ${amount || 0} a {CAUSE_NAMES[cause]}
         </button>

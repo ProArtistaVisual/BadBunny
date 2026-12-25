@@ -4,7 +4,7 @@ export function CreditsFooter() {
   return (
     <footer className="relative overflow-hidden bg-background px-ds-md pb-ds-2xl pt-ds-2xl">
       <Parallax offset={40}>
-        <p className="type-heading text-[76px] leading-[0.85] tracking-[-0.05em] text-primary">BAD BUNNY</p>
+        <p className="type-heading text-[64px] leading-[0.85] tracking-[-0.05em] text-primary">BAD BUNNY</p>
       </Parallax>
       <p className="type-display mt-ds-lg text-center text-[28px] text-secondary">FT</p>
       <ul className="mt-ds-sm space-y-1">

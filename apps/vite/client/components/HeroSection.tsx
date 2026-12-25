@@ -32,10 +32,10 @@ export function HeroSection() {
 
       <motion.div style={{ y: titleY }} className="relative px-ds-md pt-ds-xl">
         <div className="text-center">
-          <p className="type-display text-[64px] leading-[0.95] text-background [-webkit-text-stroke:2px_var(--foreground)] [paint-order:stroke_fill]">
+          <p className="type-display text-[56px] leading-[0.95] text-background [-webkit-text-stroke:2px_var(--foreground)] [paint-order:stroke_fill]">
             TRaCKiNG
           </p>
-          <h1 className="type-heading -mt-1 text-[68px] leading-[0.9] tracking-[-0.04em] text-primary [-webkit-text-stroke:2px_var(--foreground)] [paint-order:stroke_fill]">
+          <h1 className="type-heading -mt-1 text-[58px] leading-[0.9] tracking-[-0.04em] text-primary [-webkit-text-stroke:2px_var(--foreground)] [paint-order:stroke_fill]">
             BAD BUNNY
           </h1>
           <p className="type-mono mx-auto mt-ds-md max-w-[300px] text-primary-foreground">
@@ -65,7 +65,7 @@ export function HeroSection() {
       <div className="relative mt-ds-2xl flex flex-col items-center gap-ds-sm px-ds-md">
         <span className="type-display text-[28px] text-background [-webkit-text-stroke:1px_var(--foreground)]">FT</span>
         <p className="type-heading text-center text-[22px] text-background">Fans de 61 países</p>
-        <div className="mt-ds-sm flex gap-ds-sm">
+        <div className="mt-ds-sm flex flex-wrap justify-center gap-ds-sm">
           <a href="#live" className="ds-button ds-button-primary min-h-12 px-ds-lg">
             <Play className="h-4 w-4" />
             Ver Live
