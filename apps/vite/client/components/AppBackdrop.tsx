@@ -6,9 +6,9 @@ const BG_TRACKING = assetPath("mercury-attachments/bg-tracking.jpg")
 const BG_CREDITS = assetPath("mercury-attachments/bg-credits.jpg")
 
 export function AppBackdrop({ switchRef }: { switchRef: RefObject<HTMLDivElement> }) {
-  // Crossfade is tied to the second image window: starts when it enters the viewport, done when it is centred.
-  const { scrollYProgress } = useScroll({ target: switchRef, offset: ["start end", "center center"] })
-  const creditsOpacity = useTransform(scrollYProgress, [0, 1], [0, 1])
+  // Crossfade runs while the second image window is on screen (430x932: from ~360px visible until it nears the top).
+  const { scrollYProgress } = useScroll({ target: switchRef, offset: ["start end", "end start"] })
+  const creditsOpacity = useTransform(scrollYProgress, [0.25, 0.6], [0, 1])
 
   return (
     <div className="pointer-events-none fixed inset-y-0 left-1/2 z-0 w-full max-w-[430px] -translate-x-1/2 overflow-hidden bg-foreground" aria-hidden="true">
