@@ -38,7 +38,7 @@ export function CollectorsSection() {
   const pct = Math.round((owned.length / CARDS.length) * 100)
 
   return (
-    <section id="coleccion" className="relative scroll-mt-4 overflow-hidden bg-background px-ds-md pb-ds-3xl pt-ds-2xl">
+    <section id="coleccion" className="relative scroll-mt-4 overflow-hidden bg-background/90 backdrop-blur-md px-ds-md pb-ds-3xl pt-ds-2xl">
       <Parallax offset={-60} className="pointer-events-none absolute -left-6 top-4">
         <p className="type-display whitespace-nowrap text-[110px] leading-none text-secondary/20">COLECCIÓN</p>
       </Parallax>

@@ -46,7 +46,7 @@ export function LiveSection() {
   }
 
   return (
-    <section id="live" className="relative scroll-mt-4 overflow-hidden bg-foreground px-ds-md pb-ds-3xl pt-ds-2xl">
+    <section id="live" className="relative scroll-mt-4 overflow-hidden bg-foreground/85 backdrop-blur-md px-ds-md pb-ds-3xl pt-ds-2xl">
       <Parallax offset={-70} className="pointer-events-none absolute -right-10 top-10">
         <p className="type-display whitespace-nowrap text-[130px] leading-none text-primary/25">LIVE</p>
       </Parallax>
