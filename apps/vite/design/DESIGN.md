@@ -1,88 +1,185 @@
 ---
-version: 1
-description: "A crisp blue foundation with restrained violet and sky accents."
-font:
-  inter: { source: google, sourceFamilyId: Inter, cssFamilyName: Inter, fallback: sans-serif }
-  source-serif-4: { source: google, sourceFamilyId: "Source Serif 4", cssFamilyName: "Source Serif 4", fallback: serif }
-  jetbrains-mono: { source: google, sourceFamilyId: "JetBrains Mono", cssFamilyName: "JetBrains Mono", fallback: monospace }
-spacing:
-  xs: "0.25rem"
-  sm: "0.5rem"
-  md: "1rem"
-  lg: "1.5rem"
-  xl: "2rem"
-  2xl: "3rem"
-  3xl: "4rem"
-radii:
-  none: "0px"
-  sm: "0.25rem"
-  md: "0.375rem"
-  lg: "0.5rem"
-  xl: "0.75rem"
-  full: "9999px"
-type:
-  scale:
-    display: { fontSize: "3rem", lineHeight: "1.1", letterSpacing: "-0.03em", fontKey: inter, fontStyle: normal }
-    heading: { fontSize: "1.5rem", lineHeight: "1.25", letterSpacing: "-0.015em", fontKey: inter, fontStyle: normal }
-    body: { fontSize: "1rem", lineHeight: "1.6", letterSpacing: "normal", fontKey: inter, fontStyle: normal }
-    label: { fontSize: "0.875rem", lineHeight: "1.4", letterSpacing: "0.01em", fontKey: source-serif-4, fontStyle: normal }
-    caption: { fontSize: "0.75rem", lineHeight: "1.4", letterSpacing: "0.02em", fontKey: jetbrains-mono, fontStyle: normal }
-  weights: { display: 700, heading: 600, body: 400, label: 500, caption: 400 }
 colors:
   primitives:
     expressive:
-      primary: { "100": "#DBEAFE", "300": "#93C5FD", "500": "#3B82F6", "700": "#1D4ED8", "900": "#1E3A8A" }
-      secondary: { "100": "#EDE9FE", "300": "#C4B5FD", "500": "#8B5CF6", "700": "#6D28D9", "900": "#4C1D95" }
-      tertiary: { "100": "#E0F2FE", "300": "#7DD3FC", "500": "#0EA5E9", "700": "#0369A1", "900": "#0C4A6E" }
-    status:
-      danger: { "100": "#FEE2E2", "300": "#FCA5A5", "500": "#EF4444", "700": "#B91C1C", "900": "#7F1D1D" }
-      success: { "100": "#DCFCE7", "300": "#86EFAC", "500": "#22C55E", "700": "#15803D", "900": "#14532D" }
-      warning: { "100": "#FEF3C7", "300": "#FCD34D", "500": "#F59E0B", "700": "#B45309", "900": "#78350F" }
-      info: { "100": "#DBEAFE", "300": "#93C5FD", "500": "#3B82F6", "700": "#1D4ED8", "900": "#1E3A8A" }
+      atardecer:
+        "100": 32.3 90.7% 91.6%
+        "300": 31.7 88.3% 73.1%
+        "500": 30.6 82.5% 55.3%
+        "700": 27.3 75.2% 41.2%
+        "900": 27.5 77.4% 24.3%
+      coqui:
+        "100": 125.5 47.8% 91%
+        "300": 127.6 45.8% 69.6%
+        "500": 131.4 54.1% 40.2%
+        "700": 132.1 57.5% 28.6%
+        "900": 132.2 59% 16.3%
+      noche:
+        "100": 275.3 43.6% 92.4%
+        "300": 273.1 37.7% 69.8%
+        "500": 273 38.8% 40.4%
+        "700": 273.2 42.4% 25.9%
+        "900": 268.6 48.8% 16.9%
+      primary:
+        "100": 348.4 100% 93.9%
+        "300": 348.7 100% 73.9%
+        "500": 349.1 86% 52.4%
+        "700": 348.3 84.9% 39%
+        "900": 348 83.3% 23.5%
+      secondary:
+        "100": 202.8 70.7% 92%
+        "300": 202 64.3% 72.5%
+        "500": 202.4 56.3% 50.6%
+        "700": 205 63.8% 36.9%
+        "900": 205.7 61.4% 22.4%
+      tertiary:
+        "100": 57.2 91.5% 90.8%
+        "300": 57 89.6% 73.5%
+        "500": 57.1 87.6% 58.8%
+        "700": 55.1 82.6% 40.6%
+        "900": 55.1 82.9% 22.9%
     neutral:
-      gray: { "100": "#FFFFFF", "300": "#E5E7EB", "500": "#9CA3AF", "700": "#4B5563", "900": "#111827" }
+      neutral:
+        "100": 45 88.9% 89.4%
+        "300": 44.1 65.3% 80.8%
+        "500": 45 9% 56.5%
+        "700": 204 13.9% 28.2%
+        "900": 208.6 27.3% 15.1%
+    status:
+      danger:
+        "100": 0 86.7% 94.1%
+        "300": 0 80.4% 78%
+        "500": 0 68.2% 53.1%
+        "700": 0 68% 38%
+        "900": 0 69.4% 21.8%
+      success:
+        "100": 125.5 47.8% 91%
+        "300": 127.6 45.8% 69.6%
+        "500": 131.4 54.1% 40.2%
+        "700": 132.1 57.5% 28.6%
+        "900": 132.2 59% 16.3%
+      warning:
+        "100": 32.3 90.7% 91.6%
+        "300": 31.7 88.3% 73.1%
+        "500": 30.6 82.5% 55.3%
+        "700": 27.3 75.2% 41.2%
+        "900": 27.5 77.4% 24.3%
   semantic:
-    background: "{color.neutral.gray.100}"
-    foreground: "{color.neutral.gray.900}"
-    card: "{color.neutral.gray.100}"
-    card-foreground: "{color.neutral.gray.900}"
-    popover: "{color.neutral.gray.100}"
-    popover-foreground: "{color.neutral.gray.900}"
+    accent: "{color.expressive.tertiary.500}"
+    accent-foreground: "{color.neutral.neutral.900}"
+    background: "{color.neutral.neutral.100}"
+    border: "{color.neutral.neutral.300}"
+    card: "{color.expressive.secondary.100}"
+    card-foreground: "{color.neutral.neutral.900}"
+    destructive: "{color.status.danger.700}"
+    destructive-foreground: "{color.neutral.neutral.100}"
+    foreground: "{color.neutral.neutral.900}"
+    input: "{color.neutral.neutral.300}"
+    muted: "{color.neutral.neutral.300}"
+    muted-foreground: "{color.neutral.neutral.700}"
+    popover: "{color.neutral.neutral.100}"
+    popover-foreground: "{color.neutral.neutral.900}"
     primary: "{color.expressive.primary.500}"
-    primary-foreground: "{color.neutral.gray.100}"
-    secondary: "{color.expressive.secondary.100}"
-    secondary-foreground: "{color.neutral.gray.900}"
-    muted: "{color.neutral.gray.300}"
-    muted-foreground: "{color.neutral.gray.700}"
-    accent: "{color.expressive.tertiary.100}"
-    accent-foreground: "{color.expressive.tertiary.900}"
-    destructive: "{color.status.danger.500}"
-    destructive-foreground: "{color.neutral.gray.100}"
-    border: "{color.neutral.gray.300}"
-    input: "{color.neutral.gray.300}"
-    ring: "{color.expressive.primary.500}"
-    success: "{color.status.success.500}"
-    success-foreground: "{color.neutral.gray.100}"
+    primary-foreground: "{color.neutral.neutral.100}"
+    ring: "{color.expressive.secondary.700}"
+    secondary: "{color.expressive.secondary.500}"
+    secondary-foreground: "{color.neutral.neutral.900}"
+    success: "{color.status.success.700}"
+    success-foreground: "{color.neutral.neutral.100}"
     warning: "{color.status.warning.500}"
-    warning-foreground: "{color.neutral.gray.900}"
-    info: "{color.status.info.500}"
-    info-foreground: "{color.neutral.gray.100}"
-    chart-1: "{color.expressive.primary.500}"
-    chart-2: "{color.expressive.secondary.500}"
-    chart-3: "{color.expressive.tertiary.500}"
-    chart-4: "{color.status.success.500}"
-    chart-5: "{color.status.warning.500}"
+    warning-foreground: "{color.neutral.neutral.900}"
+components:
+  button:
+    secondary:
+      outlineColor: foreground
+      outlineWidth: 2px
+      style: outline
+    shadow: md
+  menu:
+    shadow: lg
+description: Puerto Rico sky-blue and cream fan app with a punchy Bad Bunny red,
+  sticker yellow and coquí green. It pairs chunky retro display type with heavy
+  grotesk headings and typewriter body copy, drawn from the Tracking Bad Bunny
+  campaign and the dithered concert GIFs.
+font:
+  acumin-pro:
+    cssFamilyName: acumin-pro
+    fallback: sans-serif
+    source: adobe
+    sourceFamilyId: nyty
+  cooper-black-std:
+    cssFamilyName: cooper-black-std
+    fallback: serif
+    source: adobe
+    sourceFamilyId: pbzd
+  courier-prime:
+    cssFamilyName: courier-prime
+    fallback: sans-serif
+    source: adobe
+    sourceFamilyId: xscx
+id: 49e58778-6734-41e9-b3b4-7745a94313e7
+radii:
+  button: 9999px
+  full: 9999px
+  lg: 1rem
+  md: 0.75rem
+  none: 0px
+  sm: 0.375rem
+  xl: 1.5rem
+spacing:
+  2xl: 3rem
+  3xl: 4.5rem
+  lg: 1.5rem
+  md: 1rem
+  sm: 0.5rem
+  xl: 2rem
+  xs: 0.25rem
+type:
+  scale:
+    body:
+      fontKey: courier-prime
+      fontSize: 1.0625rem
+      fontStyle: normal
+      letterSpacing: normal
+      lineHeight: "1.53"
+    caption:
+      fontKey: acumin-pro
+      fontSize: 0.875rem
+      fontStyle: normal
+      letterSpacing: 0.005em
+      lineHeight: "1.3"
+    display:
+      fontKey: cooper-black-std
+      fontSize: 3.875rem
+      fontStyle: normal
+      letterSpacing: -0.012em
+      lineHeight: "1.04"
+    heading:
+      fontKey: acumin-pro
+      fontSize: 1.75rem
+      fontStyle: normal
+      letterSpacing: -0.005em
+      lineHeight: "1.19"
+    label:
+      fontKey: acumin-pro
+      fontSize: 0.875rem
+      fontStyle: normal
+      letterSpacing: 0.005em
+      lineHeight: "1.3"
+    mono:
+      fontKey: courier-prime
+      fontSize: 0.875rem
+      fontStyle: normal
+      letterSpacing: normal
+      lineHeight: "1.5"
+  weights:
+    body: 400
+    caption: 600
+    display: 400
+    heading: 900
+    label: 700
+    mono: 700
+version: 1
 ---
 
-## Overview
-
-This is the normative design system for this app. Semantic aliases resolve
-into the named primitive ramps above, then compile into
-`apps/vite/client/global.css`. Named spacing and radius scales are emitted
-alongside typography and color variables. `global.css` is generated; it is
-regenerated when the design system is applied.
-
-## Guardrail
-
-Components consume semantic utilities such as `bg-background`, `text-foreground`,
-`bg-primary`, and `rounded-lg`. Never hardcode palette values in components.
+Puerto Rico sky-blue and cream fan app with a punchy Bad Bunny red, sticker yellow and coquí green. It pairs chunky retro display type with heavy grotesk headings and typewriter body copy, drawn from the Tracking Bad Bunny campaign and the dithered concert GIFs.
