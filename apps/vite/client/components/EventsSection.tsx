@@ -29,7 +29,7 @@ export function EventsSection() {
 
   return (
     <section id="eventos" className="relative scroll-mt-4 overflow-hidden bg-secondary/75 backdrop-blur-md px-ds-md pb-ds-3xl pt-ds-2xl">
-      <div className="pointer-events-none absolute inset-0 bg-foreground/30" aria-hidden="true" />
+      <div className="pointer-events-none absolute inset-0 bg-foreground/40" aria-hidden="true" />
       <Parallax offset={-80} className="pointer-events-none absolute -left-4 top-6">
         <p className="type-display whitespace-nowrap text-[120px] leading-none text-background/15">GIRA</p>
       </Parallax>

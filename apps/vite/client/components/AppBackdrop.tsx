@@ -6,9 +6,9 @@ const BG_TRACKING = assetPath("mercury-attachments/bg-tracking.jpg")
 const BG_CREDITS = assetPath("mercury-attachments/bg-credits.jpg")
 
 export function AppBackdrop({ switchRef }: { switchRef: RefObject<HTMLDivElement> }) {
-  // Crossfade happens only while the transparent gap fills the whole viewport
-  // (gap top at viewport top → gap bottom at viewport bottom, ~680px of scroll). No spring, so nothing changes outside that range.
-  const { scrollYProgress } = useScroll({ target: switchRef, offset: ["start start", "end end"] })
+  // Crossfade while the gap dominates the screen (gap top at 25% → gap bottom at 75% of viewport, ~470px of scroll at 430x932).
+  // Eased ends keep it near 0/1 whenever a section edge is visible.
+  const { scrollYProgress } = useScroll({ target: switchRef, offset: ["start 0.25", "end 0.75"] })
   const creditsOpacity = useTransform(scrollYProgress, [0, 0.15, 0.5, 0.85, 1], [0, 0.06, 0.5, 0.94, 1])
 
   return (
