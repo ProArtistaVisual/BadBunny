@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { AlertTriangle, ArrowLeft, CheckCircle2, CreditCard, Loader2, Lock, Smartphone, Wallet, X } from "lucide-react"
 
 type Method = "tarjeta" | "movil" | "ath" | "paypal"
@@ -25,6 +25,18 @@ export function DonateCheckout({ open, amount, causeName, onClose, onConfirmed }
   const [method, setMethod] = useState<Method>("tarjeta")
   const [processing, setProcessing] = useState(false)
   const [reference, setReference] = useState("")
+  const dialogRef = useRef<HTMLDivElement>(null)
+
+  // Move focus into the sheet and stop the page behind it from scrolling while it is open.
+  useEffect(() => {
+    if (!open) return
+    dialogRef.current?.focus()
+    const prev = document.body.style.overflow
+    document.body.style.overflow = "hidden"
+    return () => {
+      document.body.style.overflow = prev
+    }
+  }, [open])
 
   useEffect(() => {
     if (open) {
@@ -60,13 +72,15 @@ export function DonateCheckout({ open, amount, causeName, onClose, onConfirmed }
         role="dialog"
         aria-modal="true"
         aria-labelledby="checkout-title"
+        ref={dialogRef}
+        tabIndex={-1}
         onClick={(e) => e.stopPropagation()}
-        className="max-h-[88svh] w-full max-w-[430px] overflow-y-auto rounded-t-xl border-x-2 border-t-2 border-foreground bg-background px-ds-md pb-[max(34px,env(safe-area-inset-bottom))] pt-ds-sm shadow-2xl"
+        className="max-h-[88svh] w-full max-w-[430px] overflow-y-auto overscroll-contain outline-none rounded-t-xl border-x-2 border-t-2 border-foreground bg-background px-ds-md pb-[max(34px,env(safe-area-inset-bottom))] pt-ds-sm shadow-2xl"
       >
         <div className="mx-auto mb-ds-sm h-1.5 w-12 rounded-full bg-muted" aria-hidden="true" />
         <div className="flex items-center justify-between gap-ds-sm">
           {step === "review" ? (
-            <button type="button" onClick={() => setStep("method")} disabled={processing} aria-label="Volver" className="flex h-11 w-11 items-center justify-center rounded-full border-2 border-foreground text-foreground">
+            <button type="button" onClick={() => setStep("method")} disabled={processing} aria-label="Volver" className="flex h-11 w-11 items-center justify-center rounded-full border-2 border-foreground text-foreground disabled:opacity-40">
               <ArrowLeft className="h-5 w-5" />
             </button>
           ) : (
@@ -75,7 +89,7 @@ export function DonateCheckout({ open, amount, causeName, onClose, onConfirmed }
           <h3 id="checkout-title" className="type-heading text-center text-[22px] text-foreground">
             {step === "done" ? "Donación demo lista" : "Donar (demo)"}
           </h3>
-          <button type="button" onClick={onClose} disabled={processing} aria-label="Cerrar" className="flex h-11 w-11 items-center justify-center rounded-full border-2 border-foreground text-foreground">
+          <button type="button" onClick={onClose} disabled={processing} aria-label="Cerrar" className="flex h-11 w-11 items-center justify-center rounded-full border-2 border-foreground text-foreground disabled:opacity-40">
             <X className="h-5 w-5" />
           </button>
         </div>
@@ -101,22 +115,22 @@ export function DonateCheckout({ open, amount, causeName, onClose, onConfirmed }
             <fieldset className="ds-radio-group mt-ds-sm space-y-ds-sm">
               <legend className="type-label mb-ds-xs text-foreground">Elige un método de pago</legend>
               <label className="ds-radio flex min-h-12 items-center gap-ds-sm rounded-lg border-2 border-foreground bg-card px-ds-md py-ds-sm text-foreground has-[:checked]:bg-accent">
-                <input type="radio" name="pay-method" value="tarjeta" checked={method === "tarjeta"} onChange={() => setMethod("tarjeta")} />
+                <input className="h-5 w-5 border-2 border-foreground" type="radio" name="pay-method" value="tarjeta" checked={method === "tarjeta"} onChange={() => setMethod("tarjeta")} />
                 <CreditCard className="h-5 w-5 shrink-0" />
                 <span className="type-label">Tarjeta de crédito o débito</span>
               </label>
               <label className="ds-radio flex min-h-12 items-center gap-ds-sm rounded-lg border-2 border-foreground bg-card px-ds-md py-ds-sm text-foreground has-[:checked]:bg-accent">
-                <input type="radio" name="pay-method" value="movil" checked={method === "movil"} onChange={() => setMethod("movil")} />
+                <input className="h-5 w-5 border-2 border-foreground" type="radio" name="pay-method" value="movil" checked={method === "movil"} onChange={() => setMethod("movil")} />
                 <Smartphone className="h-5 w-5 shrink-0" />
                 <span className="type-label">Apple Pay / Google Pay</span>
               </label>
               <label className="ds-radio flex min-h-12 items-center gap-ds-sm rounded-lg border-2 border-foreground bg-card px-ds-md py-ds-sm text-foreground has-[:checked]:bg-accent">
-                <input type="radio" name="pay-method" value="ath" checked={method === "ath"} onChange={() => setMethod("ath")} />
+                <input className="h-5 w-5 border-2 border-foreground" type="radio" name="pay-method" value="ath" checked={method === "ath"} onChange={() => setMethod("ath")} />
                 <Smartphone className="h-5 w-5 shrink-0" />
                 <span className="type-label">ATH Móvil</span>
               </label>
               <label className="ds-radio flex min-h-12 items-center gap-ds-sm rounded-lg border-2 border-foreground bg-card px-ds-md py-ds-sm text-foreground has-[:checked]:bg-accent">
-                <input type="radio" name="pay-method" value="paypal" checked={method === "paypal"} onChange={() => setMethod("paypal")} />
+                <input className="h-5 w-5 border-2 border-foreground" type="radio" name="pay-method" value="paypal" checked={method === "paypal"} onChange={() => setMethod("paypal")} />
                 <Wallet className="h-5 w-5 shrink-0" />
                 <span className="type-label">PayPal</span>
               </label>
