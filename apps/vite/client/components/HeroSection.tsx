@@ -7,8 +7,8 @@ export function HeroSection() {
   const { scrollY } = useScroll()
   const bgY = useTransform(scrollY, [0, 900], reduce ? [0, 0] : [0, 320])
   const titleY = useTransform(scrollY, [0, 900], reduce ? [0, 0] : [0, -140])
-  const cardY = useTransform(scrollY, [0, 900], reduce ? [0, 0] : [0, -260])
-  const stickerY = useTransform(scrollY, [0, 900], reduce ? [0, 0] : [0, -420])
+  const cardY = useTransform(scrollY, [0, 900], reduce ? [0, 0] : [0, -190])
+  const stickerY = useTransform(scrollY, [0, 900], reduce ? [0, 0] : [0, 24])
   const stickerR = useTransform(scrollY, [0, 900], [-12, 18])
 
   return (
@@ -44,22 +44,21 @@ export function HeroSection() {
         </div>
       </motion.div>
 
-      <motion.div style={{ y: cardY }} className="relative mx-ds-md mt-ds-2xl">
+      <motion.div style={{ y: cardY }} className="relative mx-ds-md mt-[88px]">
         <div className="rotate-[-2deg] overflow-hidden rounded-xl border-4 border-foreground bg-foreground shadow-2xl">
           <img src={GIF_STAGE} alt="Bad Bunny en el escenario" loading="lazy" className="aspect-video w-full object-cover" />
-          <div className="flex items-center justify-between bg-foreground px-ds-md py-ds-sm">
-            <span className="type-mono text-[11px] text-accent">#1 · DeBÍ TiRAR MáS FOToS</span>
-            <span className="type-mono text-[11px] text-background">3:03</span>
+          <div className="flex items-center justify-between gap-ds-sm bg-foreground px-ds-md py-ds-sm">
+            <span className="type-mono truncate text-[11px] text-accent">#1 · DeBÍ TiRAR MáS FOToS</span>
+            <span className="type-mono shrink-0 text-[11px] text-background">3:03</span>
           </div>
         </div>
-      </motion.div>
-
-      <motion.div style={{ y: stickerY, rotate: stickerR }} className="absolute right-3 top-[560px] z-10">
-        <div className="flex h-[118px] w-[96px] flex-col items-center justify-center rounded-[50%] border-[5px] border-success bg-accent shadow-xl">
-          <span className="type-label text-[11px] text-success">PUERTO RICO</span>
-          <MapPin className="my-1 h-7 w-7 text-primary" />
-          <span className="type-label text-[10px] text-success">SEGUIMO AQUÍ</span>
-        </div>
+        <motion.div style={{ y: stickerY, rotate: stickerR }} className="pointer-events-none absolute -right-1 -top-16 z-10">
+          <div className="flex h-[100px] w-[82px] flex-col items-center justify-center rounded-[50%] border-[5px] border-success bg-accent shadow-xl">
+            <span className="type-label text-[10px] text-success">PUERTO RICO</span>
+            <MapPin className="my-0.5 h-6 w-6 text-primary" />
+            <span className="type-label text-[9px] text-success">SEGUIMO AQUÍ</span>
+          </div>
+        </motion.div>
       </motion.div>
 
       <div className="relative mt-ds-2xl flex flex-col items-center gap-ds-sm px-ds-md">

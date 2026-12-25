@@ -39,7 +39,7 @@ export function EventsSection() {
         <p className="type-body mt-ds-sm text-foreground">Sigue las fechas y guárdalas en tu agenda. Compra tus entradas solo en la boletería oficial.</p>
       </div>
 
-      <Parallax offset={30} className="relative mt-ds-lg">
+      <Parallax offset={12} className="relative mt-ds-lg">
         <div className="relative overflow-hidden rounded-xl border-2 border-foreground">
           <img src={GIF_CROWD} alt="Fans en concierto" loading="lazy" className="aspect-[16/8] w-full object-cover" />
           <span className="type-label absolute left-ds-sm top-ds-sm rounded-full bg-accent px-ds-sm py-1 text-accent-foreground">182M fans</span>

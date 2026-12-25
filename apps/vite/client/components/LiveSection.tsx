@@ -82,7 +82,7 @@ export function LiveSection() {
           </div>
           <ul className="mt-ds-sm space-y-1">
             {comments.slice(-3).map((c, index) => (
-              <li key={`${c.name}-${index}`} className="type-caption text-background">
+              <li key={`${c.name}-${index}`} className="type-caption truncate text-background">
                 <span className="text-accent">{c.name}</span> {c.text}
               </li>
             ))}
@@ -114,7 +114,7 @@ export function LiveSection() {
       <p className="type-mono relative mt-ds-xs text-right text-background/70">{likes.toLocaleString("es-PR")} corazones</p>
 
       <h3 className="type-heading relative mt-ds-xl text-[22px] text-background">Mensajes anteriores</h3>
-      <div className="relative mt-ds-sm grid grid-cols-2 gap-ds-sm">
+      <div className="relative mt-ds-xl grid grid-cols-2 gap-ds-sm">
         <Parallax offset={20}>
           <button type="button" onClick={() => setMsg(2)} className="w-full overflow-hidden rounded-lg border-2 border-accent text-left">
             <img src={GIF_DANCE} alt="Mensaje: sigue soñando" loading="lazy" className="aspect-square w-full object-cover" />
