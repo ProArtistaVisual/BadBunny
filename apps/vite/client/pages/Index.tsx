@@ -20,7 +20,7 @@ export default function Index() {
         <EventsSection />
         <LiveSection />
         <CollectorsSection />
-        <div ref={switchRef} className="h-[520px]" aria-hidden="true" />
+        <div ref={switchRef} className="h-[calc(100svh+680px)]" aria-hidden="true" />
         <DonateSection />
         <CreditsFooter />
       </div>
