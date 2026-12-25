@@ -1,7 +1,8 @@
 import { useEffect, useState, type FormEvent } from "react"
 import { Heart, Send, Users, Volume2, VolumeX } from "lucide-react"
 import { Parallax } from "./Parallax"
-import { GIF_LIVE, GIF_DANCE } from "../lib/media"
+import { LoopMedia } from "./LoopMedia"
+import { GIF_LIVE, GIF_DANCE, VIDEO_LOOPS } from "../lib/media"
 
 const MESSAGES = [
   "Gracias por estar aquí siempre. Esta comunidad es casa, isla y gente. 🇵🇷",
@@ -58,7 +59,7 @@ export function LiveSection() {
       </div>
 
       <div className="relative mt-ds-lg overflow-hidden rounded-xl border-2 border-primary">
-        <img src={GIF_LIVE} alt="Bad Bunny en concierto" loading="lazy" className="aspect-[4/5] w-full object-cover" />
+        <LoopMedia gif={GIF_LIVE} mp4={VIDEO_LOOPS.live.mp4} webm={VIDEO_LOOPS.live.webm} alt="Bad Bunny en concierto" className="aspect-[4/5] w-full" />
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-foreground/50 via-transparent to-foreground/90" />
 
         <div className="absolute inset-x-0 top-0 flex items-center justify-between p-ds-sm">
@@ -70,7 +71,7 @@ export function LiveSection() {
             <Users className="h-3.5 w-3.5" />
             1.2M
           </span>
-          <button type="button" aria-label={muted ? "Activar sonido" : "Silenciar"} onClick={() => setMuted(!muted)} className="flex h-10 w-10 items-center justify-center rounded-full bg-foreground/60 text-background">
+          <button type="button" aria-label={muted ? "Activar sonido" : "Silenciar"} onClick={() => setMuted(!muted)} className="flex h-11 w-11 items-center justify-center rounded-full bg-foreground/60 text-background">
             {muted ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
           </button>
         </div>
@@ -117,7 +118,7 @@ export function LiveSection() {
       <div className="relative mt-ds-xl grid grid-cols-2 gap-ds-sm">
         <Parallax offset={20}>
           <button type="button" onClick={() => setMsg(2)} className="w-full overflow-hidden rounded-lg border-2 border-accent text-left">
-            <img src={GIF_DANCE} alt="Mensaje: sigue soñando" loading="lazy" className="aspect-square w-full object-cover" />
+            <LoopMedia gif={GIF_DANCE} mp4={VIDEO_LOOPS.dance.mp4} webm={VIDEO_LOOPS.dance.webm} alt="Mensaje: sigue soñando" className="aspect-square w-full" />
             <span className="type-caption block bg-accent px-ds-sm py-1.5 text-accent-foreground">"Sigue soñando" · 4:12</span>
           </button>
         </Parallax>

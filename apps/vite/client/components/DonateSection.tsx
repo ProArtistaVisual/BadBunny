@@ -2,6 +2,7 @@ import { useState } from "react"
 import { HandHeart, Trees, Home, School } from "lucide-react"
 import { toast } from "sonner"
 import { Parallax } from "./Parallax"
+import { DonateCheckout } from "./DonateCheckout"
 import { IMG_FLAMENCO, IMG_VOLUNTEERS, IMG_FLAG_STREET } from "../lib/media"
 
 type Cause = "costas" | "hogares" | "cultura"
@@ -16,13 +17,21 @@ export function DonateSection() {
   const [cause, setCause] = useState<Cause>("hogares")
   const [amount, setAmount] = useState("25")
   const [raised, setRaised] = useState(1284530)
+  const [checkoutOpen, setCheckoutOpen] = useState(false)
   const goal = 2000000
 
   const donate = () => {
     const n = Number(amount) || 0
-    if (n <= 0) return
+    if (n <= 0) {
+      toast.error("Escribe una cantidad mayor que $0")
+      return
+    }
+    setCheckoutOpen(true)
+  }
+
+  const onConfirmed = (n: number) => {
     setRaised((r) => r + n)
-    toast.success(`¡Gracias! Donaste $${n} a ${CAUSE_NAMES[cause]}`)
+    toast.success(`Donación de prueba de $${n} a ${CAUSE_NAMES[cause]} (no se cobró nada)`)
   }
 
   return (
@@ -105,7 +114,16 @@ export function DonateSection() {
           <HandHeart className="h-5 w-5" />
           Donar ${amount || 0} a {CAUSE_NAMES[cause]}
         </button>
+        <p className="type-caption mt-ds-sm text-center text-muted-foreground">Pago de ejemplo: aún falta conectar un proveedor de pagos real.</p>
       </fieldset>
+
+      <DonateCheckout
+        open={checkoutOpen}
+        amount={Math.round(Number(amount) || 0)}
+        causeName={CAUSE_NAMES[cause]}
+        onClose={() => setCheckoutOpen(false)}
+        onConfirmed={onConfirmed}
+      />
     </section>
   )
 }

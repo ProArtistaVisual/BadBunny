@@ -14,7 +14,7 @@ export default function Index() {
   return (
     <main className="min-h-screen scroll-smooth bg-background">
       <AppBackdrop switchRef={switchRef} />
-      <div className="relative z-10 mx-auto w-full max-w-[430px] overflow-x-clip pb-32">
+      <div className="relative z-10 mx-auto w-full max-w-[430px] overflow-x-clip pb-[calc(8rem+env(safe-area-inset-bottom))] pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)]">
         <HeroSection />
         <div className="h-[460px]" aria-hidden="true" />
         <EventsSection />

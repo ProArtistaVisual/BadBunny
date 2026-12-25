@@ -1,6 +1,7 @@
 import { motion, useScroll, useTransform, useReducedMotion } from "framer-motion"
 import { MapPin, Play } from "lucide-react"
-import { GIF_STAGE, IMG_YUNQUE } from "../lib/media"
+import { LoopMedia } from "./LoopMedia"
+import { GIF_STAGE, IMG_YUNQUE, VIDEO_LOOPS } from "../lib/media"
 
 export function HeroSection() {
   const reduce = useReducedMotion()
@@ -30,7 +31,7 @@ export function HeroSection() {
       </motion.div>
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-foreground/40 via-secondary/30 to-secondary" />
 
-      <div className="relative flex justify-between px-ds-md pt-[60px]">
+      <div className="relative flex justify-between px-ds-md pt-[max(60px,calc(env(safe-area-inset-top)+12px))]">
         <span className="type-mono text-[10px] text-primary-foreground/90">18°28'05.8"N 66°07'15.9"W</span>
         <span className="type-mono text-[10px] text-primary-foreground/90">18°28'15.5"N 66°26'56.3"W</span>
       </div>
@@ -57,7 +58,7 @@ export function HeroSection() {
 
       <motion.div style={{ y: cardY }} className="relative mx-ds-md mt-[88px]">
         <div className="rotate-[-2deg] overflow-hidden rounded-xl border-4 border-foreground bg-foreground shadow-2xl">
-          <img src={GIF_STAGE} alt="Bad Bunny en el escenario" loading="lazy" className="aspect-video w-full object-cover" />
+          <LoopMedia gif={GIF_STAGE} mp4={VIDEO_LOOPS.stage.mp4} webm={VIDEO_LOOPS.stage.webm} alt="Bad Bunny en el escenario" className="aspect-video w-full" />
           <div className="flex items-center justify-between gap-ds-sm bg-foreground px-ds-md py-ds-sm">
             <span className="type-mono truncate text-[11px] text-accent">#1 · DeBÍ TiRAR MáS FOToS</span>
             <span className="type-mono shrink-0 text-[11px] text-background">3:03</span>

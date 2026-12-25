@@ -2,7 +2,8 @@ import { useState } from "react"
 import { Clock, MapPin, Ticket, Check } from "lucide-react"
 import { toast } from "sonner"
 import { Parallax } from "./Parallax"
-import { GIF_CROWD } from "../lib/media"
+import { LoopMedia } from "./LoopMedia"
+import { GIF_CROWD, VIDEO_LOOPS } from "../lib/media"
 
 type Region = "todos" | "pr" | "mundo"
 
@@ -42,19 +43,19 @@ export function EventsSection() {
 
       <Parallax offset={12} className="relative mt-ds-lg">
         <div className="relative overflow-hidden rounded-xl border-2 border-foreground">
-          <img src={GIF_CROWD} alt="Fans en concierto" loading="lazy" className="aspect-[16/8] w-full object-cover" />
+          <LoopMedia gif={GIF_CROWD} mp4={VIDEO_LOOPS.crowd.mp4} webm={VIDEO_LOOPS.crowd.webm} alt="Fans en concierto" className="aspect-[16/8] w-full" />
           <span className="type-label absolute left-ds-sm top-ds-sm rounded-full bg-accent px-ds-sm py-1 text-accent-foreground">182M fans</span>
         </div>
       </Parallax>
 
       <div role="tablist" className="relative mt-ds-lg flex gap-ds-sm">
-        <button type="button" role="tab" aria-selected={region === "todos"} onClick={() => setRegion("todos")} className="type-label min-h-10 rounded-full border-2 border-background px-ds-md text-background aria-selected:border-foreground aria-selected:bg-foreground aria-selected:text-accent">
+        <button type="button" role="tab" aria-selected={region === "todos"} onClick={() => setRegion("todos")} className="type-label min-h-11 rounded-full border-2 border-background px-ds-md text-background aria-selected:border-foreground aria-selected:bg-foreground aria-selected:text-accent">
           Todos
         </button>
-        <button type="button" role="tab" aria-selected={region === "pr"} onClick={() => setRegion("pr")} className="type-label min-h-10 rounded-full border-2 border-background px-ds-md text-background aria-selected:border-foreground aria-selected:bg-foreground aria-selected:text-accent">
+        <button type="button" role="tab" aria-selected={region === "pr"} onClick={() => setRegion("pr")} className="type-label min-h-11 rounded-full border-2 border-background px-ds-md text-background aria-selected:border-foreground aria-selected:bg-foreground aria-selected:text-accent">
           En la isla
         </button>
-        <button type="button" role="tab" aria-selected={region === "mundo"} onClick={() => setRegion("mundo")} className="type-label min-h-10 rounded-full border-2 border-background px-ds-md text-background aria-selected:border-foreground aria-selected:bg-foreground aria-selected:text-accent">
+        <button type="button" role="tab" aria-selected={region === "mundo"} onClick={() => setRegion("mundo")} className="type-label min-h-11 rounded-full border-2 border-background px-ds-md text-background aria-selected:border-foreground aria-selected:bg-foreground aria-selected:text-accent">
           Mundo
         </button>
       </div>

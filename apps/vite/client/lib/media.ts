@@ -13,6 +13,19 @@ export const GIF_DANCE = assetPath(
   "mercury-assets/urn_aaid_sc_US_d0c6ee56-96a6-47ac-8976-8f044bb9009d-rrrrrrr.gif",
 )
 
+/**
+ * Optimized video loops (MP4 H.264 + WebM VP9, muted, ~2–4 MB max) that replace the GIFs.
+ * Put the files in apps/vite/public/mercury-assets/video/ and fill in e.g.
+ *   live: { mp4: assetPath("mercury-assets/video/live.mp4"), webm: assetPath("mercury-assets/video/live.webm") }
+ * LoopMedia switches to the video automatically; until then it lazy-loads the GIF.
+ */
+export const VIDEO_LOOPS: Record<"stage" | "crowd" | "live" | "dance", { mp4?: string; webm?: string }> = {
+  stage: {},
+  crowd: {},
+  live: {},
+  dance: {},
+}
+
 export const IMG_YUNQUE = assetPath("mercury-stock/adobe-stock-337598854-f80954a323fc.jpg")
 export const IMG_FLAG_STREET = assetPath("mercury-stock/adobe-stock-409751195-2992560ed046.jpg")
 export const IMG_VOLUNTEERS = assetPath("mercury-stock/adobe-stock-345554623-b883fdf664c0.jpg")
