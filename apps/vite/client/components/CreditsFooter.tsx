@@ -2,7 +2,7 @@ import { Parallax } from "./Parallax"
 
 export function CreditsFooter() {
   return (
-    <footer className="relative overflow-hidden bg-background/90 backdrop-blur-md px-ds-md pb-ds-2xl pt-ds-2xl">
+    <footer className="relative overflow-hidden bg-background/75 backdrop-blur-sm px-ds-md pb-ds-2xl pt-ds-2xl">
       <Parallax offset={16}>
         <p className="type-heading text-[64px] leading-[0.85] tracking-[-0.05em] text-primary">BAD BUNNY</p>
       </Parallax>

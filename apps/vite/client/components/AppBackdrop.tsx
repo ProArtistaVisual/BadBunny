@@ -6,7 +6,7 @@ const BG_CREDITS = assetPath("mercury-attachments/bg-credits.jpg")
 
 export function AppBackdrop() {
   const { scrollYProgress } = useScroll()
-  const creditsOpacity = useTransform(scrollYProgress, [0.4, 0.65], [0, 1])
+  const creditsOpacity = useTransform(scrollYProgress, [0.5, 0.62], [0, 1])
 
   return (
     <div className="pointer-events-none fixed inset-y-0 left-1/2 z-0 w-full max-w-[430px] -translate-x-1/2 overflow-hidden bg-foreground" aria-hidden="true">
@@ -14,7 +14,7 @@ export function AppBackdrop() {
       <motion.div style={{ opacity: creditsOpacity }} className="absolute inset-0">
         <img src={BG_CREDITS} alt="" className="h-full w-full object-cover object-[65%_center]" onError={(e) => { e.currentTarget.hidden = true }} />
       </motion.div>
-      <div className="absolute inset-0 bg-foreground/20" />
+      <div className="absolute inset-0 bg-foreground/10" />
     </div>
   )
 }

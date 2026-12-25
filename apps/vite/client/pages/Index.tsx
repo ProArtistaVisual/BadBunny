@@ -14,9 +14,11 @@ export default function Index() {
       <AppBackdrop />
       <div className="relative z-10 mx-auto w-full max-w-[430px] overflow-x-clip pb-32">
         <HeroSection />
+        <div className="h-[460px]" aria-hidden="true" />
         <EventsSection />
         <LiveSection />
         <CollectorsSection />
+        <div className="h-[520px]" aria-hidden="true" />
         <DonateSection />
         <CreditsFooter />
       </div>
